@@ -1,0 +1,31 @@
+import express from "express";
+import cors from "cors";
+import helmet from "helmet";
+import morgan from "morgan";
+import dotenv from "dotenv";
+import { corsOptions }from "./utils/cors.js";
+import { helmetOptions } from "./utils/helmet.js";
+
+dotenv.config();
+
+const app = express();
+
+app.use(express.json());
+app.use(cors(corsOptions));
+app.use(helmet(helmetOptions));
+app.use(morgan("dev"));
+
+app.get("/", (_req, res) => {
+    res.json({
+        status: "Ok",
+        code: 200,
+        data: { 
+                day: new Date().getDate(),
+                montht: new Date().getMonth(),
+                year: new Date().getFullYear(),
+            }
+        });
+});
+
+
+export default app;
