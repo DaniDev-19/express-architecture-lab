@@ -3,8 +3,9 @@ import cors from "cors";
 import helmet from "helmet";
 import morgan from "morgan";
 import dotenv from "dotenv";
-import { corsOptions }from "./utils/cors.js";
+import { corsOptions } from "./utils/cors.js";
 import { helmetOptions } from "./utils/helmet.js";
+import { errorHandler } from "./middleware/error.middleware.js";
 
 dotenv.config();
 
@@ -16,16 +17,17 @@ app.use(helmet(helmetOptions));
 app.use(morgan("dev"));
 
 app.get("/", (_req, res) => {
-    res.json({
-        status: "Ok",
-        code: 200,
-        data: { 
-                day: new Date().getDate(),
-                montht: new Date().getMonth(),
-                year: new Date().getFullYear(),
-            }
-        });
+  res.json({
+    status: "Ok",
+    code: 200,
+    data: {
+      day: new Date().getDate(),
+      montht: new Date().getMonth(),
+      year: new Date().getFullYear(),
+    },
+  });
 });
 
+app.use(errorHandler);
 
 export default app;
